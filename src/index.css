@@ -1,0 +1,195 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-blush: #fdf4f3;
+  --color-petal: #f6e4e5;
+  --color-rose: #e3adb4;
+  --color-wine: #47122f;
+  --color-berry: #9c2556;
+  --color-butter: #ffd36e;
+  --color-muted: #6f4459;
+  --color-line: #e4c6cb;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-code: 'Fira Code', ui-monospace, monospace;
+}
+
+:root {
+  --pad: clamp(1.25rem, 5vw, 6rem);
+  --sec: clamp(3.5rem, 6vw, 6.5rem);
+  --head: 4rem;
+}
+
+html {
+  font-size: clamp(16px, 9.4px + 0.46vw, 22px);
+  background: var(--color-blush);
+  color: var(--color-wine);
+  scroll-padding-top: var(--head);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-variation-settings:
+      'SOFT' 100,
+      'WONK' 0;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-berry);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-butter);
+  }
+}
+
+@layer components {
+  .section {
+    padding: var(--sec) var(--pad);
+  }
+
+  /* chapda sarlavha, o‘ngda mazmun */
+  .split {
+    display: grid;
+    gap: 2rem 3rem;
+  }
+  @media (min-width: 64rem) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    }
+  }
+
+  .title {
+    font-size: clamp(2rem, 3vw, 3.25rem);
+    line-height: 1.08;
+    font-weight: 600;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    padding: 0.5rem 1.35rem;
+    font-weight: 600;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .btn:active {
+    translate: 0 1px;
+  }
+  .btn:disabled {
+    cursor: default;
+    opacity: 0.45;
+    translate: none;
+  }
+  .btn-primary {
+    background: var(--color-wine);
+    color: var(--color-blush);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-berry);
+  }
+  .btn-line {
+    border-color: currentColor;
+  }
+  .btn-line:hover:not(:disabled) {
+    background: var(--color-petal);
+    color: var(--color-wine);
+  }
+  .btn-line[aria-pressed='true'] {
+    border-color: var(--color-wine);
+    background: var(--color-wine);
+    color: var(--color-blush);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.35em;
+  }
+  .link:hover {
+    color: var(--color-berry);
+  }
+}
+
+/* texnologiya chizmalari: ustiga borilganda ishlaydi */
+.demo * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* bir martalik sahna: kod yoziladi, sahifa paydo bo‘ladi */
+  .typed {
+    animation: type 0.5s steps(18, end) backwards;
+  }
+
+  .built {
+    animation: build 0.5s ease-out backwards;
+  }
+
+  .demo * {
+    transition: all 0.45s ease;
+  }
+
+  .moving {
+    animation: travel 2.4s ease-in-out infinite alternate;
+  }
+
+  @keyframes type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes build {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+
+  @keyframes travel {
+    to {
+      translate: 72px 0;
+    }
+  }
+}
+
+@media print {
+  * {
+    animation: none !important;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  header,
+  section,
+  footer {
+    break-inside: avoid;
+  }
+  .hero {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
